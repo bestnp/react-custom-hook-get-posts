@@ -1,47 +1,49 @@
-import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import axios from "axios";
+import { useParams,useNavigate } from "react-router-dom";
+import useBlogPosts from "../hooks/useBlogPosts";
 
 function ViewPostPage() {
   const navigate = useNavigate();
+  const {id} = useParams ();
+  const {posts, isLoading, isError}= useBlogPosts ();
 
-  const [posts, setPosts] = useState([]);
-  const [isError, setIsError] = useState(null);
-  const [isLoading, setIsLoading] = useState(null);
+const current = posts.find ((p) => String (p.id)=== String (id));
+  
+  // const getPosts = async () => {
+  //   try {
+  //     setIsError(false);
+  //     setIsLoading(true);
+  //     const results = await axios("http://localhost:4000/posts");
+  //     setPosts(results.data.data);
+  //     setIsLoading(false);
+  //   } catch (error) {
+  //     setIsError(true);
+  //   }
+  // };
 
-  const getPosts = async () => {
-    try {
-      setIsError(false);
-      setIsLoading(true);
-      const results = await axios("http://localhost:4000/posts");
-      setPosts(results.data.data);
-      setIsLoading(false);
-    } catch (error) {
-      setIsError(true);
-    }
-  };
-
-  useEffect(() => {
-    getPosts();
-  }, []);
 
   return (
     <div>
       <h1>View Post Page</h1>
       <div className="view-post-container">
-        <h2>Post Title</h2>
-        <p>Content</p>
+        <h2> {current?.title ?? "Not Found"}</h2>
+        <p>{current?.content}</p>
       </div>
 
       <hr />
       <div className="show-all-posts-container">
         <h2>All Posts</h2>
+
         {posts.map((post) => {
           return (
             <div key={post.id} className="post">
               <h1>{post.title}</h1>
-              <div className="post-actions">
-                <button className="view-button">View post</button>
+
+              <div className="post-actions" >
+
+                <button className="view-button" 
+                onClick={() => navigate (`/post/view/${post.id}`)}>
+                  View post
+                  </button>
               </div>
             </div>
           );
