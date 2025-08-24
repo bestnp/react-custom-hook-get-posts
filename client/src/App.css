@@ -176,3 +176,68 @@ button {
   outline: none;
   border: 5px solid var(--secondary-color);
 }
+
+/* Back to Home button */
+.back-home-button {
+  margin-top: 30px;
+  background-color: var(--secondary-color);
+  color: white;
+  border: 5px solid var(--secondary-color);
+  border-radius: 30px;
+  padding: 20px;
+  width: 256px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.back-home-button:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* View Post Page specific styles */
+.view-post-container {
+  border: 5px solid var(--secondary-color);
+  padding: 30px;
+  background: var(--highlight-color);
+  margin: 30px 0;
+  border-radius: 15px;
+}
+
+.show-all-posts-container {
+  margin: 30px 0;
+}
+
+.show-all-posts-container h2 {
+  font-size: 40px;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+/* Post actions in All Posts section */
+.show-all-posts-container .post {
+  background-color: var(--highlight-color);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border: 3px solid var(--secondary-color);
+}
+
+.show-all-posts-container .post h1 {
+  font-size: 30px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.show-all-posts-container .post-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.show-all-posts-container .view-button,
+.show-all-posts-container .edit-button {
+  width: 120px;
+  height: 40px;
+  font-size: 16px;
+  padding: 10px;
+}
